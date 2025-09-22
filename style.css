@@ -1,0 +1,342 @@
+/*
+	** 본인이 그리고 싶은 것을 자유롭게 그려주시면 됩니다.
+	애니메이션은 5가지 이상 만들어서 적용해주세요.
+
+	1. background색을 원하는 색으로 넣어주세요.
+
+	2. 새의 몸통을 원하는대로 꾸며주세요.
+	- 센터정렬하면서 중앙보다 살짝 더 아래 위치하게 해주세요.
+
+	3. 새의 눈을 꾸며주세요.
+	- 가상클래스를 이용하여 눈물 혹은 선글라스 등의 장식도 만들어주세요.
+
+	4. 입을 만들어주세요.
+
+	5. 날개를 만들어주세요.
+
+	6. 가상클래스를 이용하여 꼬리를 만들어주세요.
+
+	7. 애니메이션을 마음껏 걸어주세요.
+
+*/
+h1 {
+	text-align: center;
+	font-size: 80PX;
+	font-family:'Courier New', Courier, monospace;
+	color: BLACK;
+	white-space: nowrap;
+}
+body {
+	background-color: rgb(255, 226, 231);}
+.character-wrapper {
+	display: flex;
+	justify-self: center;
+	gap: 0px;
+	flex-wrap: nowrap;
+	text-align: center; 
+	margin-top: 100px;
+}
+/* 호버링 */
+.character-wrapper .character:nth-child(2):hover .body .heart{
+		opacity: 1;
+		animation: heart 0.3s infinite;
+
+}
+.character-wrapper .character:nth-child(2):hover {
+	animation: gelatine 0.2s infinite reverse;
+}
+.character-wrapper .character:nth-child(1):hover .head-overlay{
+	opacity: 1;
+	
+}
+.character-wrapper .character:nth-child(3):hover .head-overlay{
+	opacity: 1;
+}
+
+
+/*캐릭터*/
+.character {
+	/* background-color: black; */
+	width: 550px; height: auto; margin: 0 auto; display: inline-block; 
+	/* background-color:beige; */
+	margin-top: 0;
+	position: relative;
+	zoom: 0.7;
+	margin-bottom: 270px;
+	
+}
+	@keyframes gelatine {
+		from, to {transform: scale(1, 1);}
+		25% {transform: scale(0.9999, 1.0001);}
+		50%{transform: scale(1.0001, 0.9999);}
+		75%{transform: scale(0.9899, 1.001);}
+	}
+
+
+/* 머리 */
+.head {
+	width: 550px; height: 500px; background-color: white;
+	border: 1px solid black; border-radius: 50%;
+	position: relative; 
+	
+}
+
+/* 오버레이 */
+.head-overlay::before {
+	z-index: 20;
+}
+.head-overlay { z-index: 10; opacity: 0;
+	position: absolute;
+	width: 100%; height: 100%; background-color: transparent;
+	border-radius: 50%; left: 0; top:0; border: 1px solid black; 
+}
+
+.head-overlay .eye-one { 
+	width: 80px; height: 5px; background-color: black;
+	position: relative;
+	position: absolute; left: 125px; top: 135px;
+	 z-index: 10;
+}
+
+.head-overlay .eye-one .white {
+		width: 70px; height: 100px; 
+		position: absolute; right: 0px; top:10px;
+		border-right: 5px solid black;
+		border-left: 5px solid black;
+	}
+
+.head-overlay .gray {
+	width: 90px; height: 90px; background-color: lightgrey;
+	/* position: absolute; right: 125px; top: 100px; */
+	position: relative;
+	position: absolute; right: 110px; top: 90px;
+	 z-index: 3; border-radius: 100%; overflow: visible;
+	
+}
+	.head-overlay .gray .eye-two {
+		width: 80px; height: 6px; background-color: black;
+		/* position: relative;
+		position: absolute; right: 125px; top: 100px; z-index: 1; */
+		position: absolute; inset: 0; margin: auto;
+
+	}
+	.head-overlay .gray .white {
+		width: 70px; height: 80px; background-color: white;
+		border-right: 5px solid black;
+		border-left: 5px solid black;
+		/* position: absolute; right: 5px; top:5px; */
+		position: absolute; right: 6px; top: 55px;
+	}
+
+ 
+
+/* 코 & 입 */
+ .head-overlay .nose { z-index: 2;
+	width: 10px; height: 10px; background-color: black;
+	position: absolute; left: 275px; bottom: 140px;
+ }
+ .head-overlay .mouse { z-index: 2; position: relative;
+	width: 35px; height: 5px; background-color: black;
+	position: absolute; left: 265px; bottom: 70px;
+ }
+
+ .head-overlay .mouse .left {
+	width: 30px; height: 30px;
+	border-radius: 50%; border-right: 5px solid black;
+	position: absolute; left: -30px; bottom: -15px;
+ }
+ .head-overlay .mouse .right {
+	width: 30px; height: 30px;
+	border-radius: 50%; border-left: 5px solid black;
+	position: absolute; left: 30px; bottom: -15px;
+ }
+ 
+ 
+ .head-overlay::before {
+	content: "";
+	width: 550px; height: 500px; background-color: white;
+	/* border: 1px solid black;  */
+	border-radius: 50%;
+	position: absolute; left: 0; top: 0; z-index: 2;
+ }
+
+
+
+/* 몸 */
+.body {
+	width: 400px; height: 350px; background-color: white;
+	border: 1px solid black; border-radius: 45%;
+	position: relative;
+	position: absolute; bottom: -150px; left: 75px;	
+}	
+.body::before {
+	content: ""; position: absolute; z-index: 2;
+	width: 400px; height: 350px; background-color: white;
+	border-radius: 45%; left: 0; right: 0;
+}
+	.body .arm-one {
+		width: 80px; height: 100px; background-color: white;
+		border: 1px solid black;  border-radius: 100%;
+		transform: rotate(20deg);
+		position: absolute; left: -40px; bottom: 140px;	z-index: 1;	
+	}
+	.body .arm-two {
+		width: 80px; height: 100px; background-color: white;
+		border: 1px solid black;  border-radius: 100%;
+		transform: rotate(-20deg);
+		position: absolute; right: -40px; bottom: 140px; z-index: 1;			
+	}
+	
+
+	.body .leg-one {
+		width: 40px; height: 60px; background-color: white;
+		border: 1px solid black;  border-radius: 100%;
+		transform: rotate(10deg);
+		position: absolute; left: 155px; bottom: -50px;	 z-index: 1;	
+	}
+	.body .leg-two {
+		width: 40px; height: 60px; background-color: white;
+		border: 1px solid black;  border-radius: 110%;
+		transform: rotate(-10deg);
+		position: absolute; right: 155px; bottom: -50px;z-index: 1;		
+	}
+
+	/* 하트 */
+	.body .heart {
+		position: relative;
+		position: absolute; right: 150px; top: 225px;
+		width: 100px; height: 100px; background-color: rgb(255, 31, 68);
+		transform: rotate(-45deg) scale(0.7); 
+		opacity: 0; z-index: 999;
+		
+	}
+		.heart::before, .heart::after {
+			content: ""; position: absolute;
+			width: 100px; height: 100px; background-color: rgb(255, 31, 68);
+			border-radius: 100%; 
+		}
+		.heart::before{top: -50px; left: 0;}
+		.heart::after{left: 50px; top: 0;}
+	@keyframes heart {
+		0% {scale: 0.8;}
+		25%{scale: 0.7;}
+		50%{scale: 0.8;}
+		75%{scale: 0.7;}
+		100% {scale: 0.8;}
+	}
+
+
+	/* 귀 */
+.head .ear-one { z-index: 1;
+	width: 100px; height: 120px; background-color: white;
+	border: 1px solid black;  border-radius: 100%;
+	transform: rotate(-60deg);
+	position: absolute; top: -50px; left: 50px;
+}
+.head .ear-two { z-index: 1;
+	width: 100px; height: 120px; background-color: white;
+	border: 1px solid black;  border-radius: 100%;
+	transform: rotate(60deg);
+	position: absolute; top: -50px; right: 50px;
+}
+	/* 눈 */
+.head .eye-one {
+	width: 50px; height: 60px; background-color: black;
+	border-radius: 45%;
+	position: relative;
+	position: absolute; left: 125px; top: 135px;
+	transform: scale(1.2); z-index: 10;
+}
+
+	.head .eye-one .white {
+		width: 28px; height: 30px; background-color: white;
+		border-radius: 100%;
+		position: absolute; right: 5px; top:5px;
+	}
+
+.head .gray {
+	width: 90px; height: 90px; background-color: lightgrey;
+	border-radius: 100%;
+	/* position: absolute; right: 125px; top: 100px; */
+	position: relative;
+	position: absolute; right: 110px; top: 120px;
+	transform: scale(1.2); z-index: 3;
+}
+	.head .gray .eye-two {
+		width: 50px; height: 60px; background-color: black;
+		border-radius: 45%;
+		/* position: relative;
+		position: absolute; right: 125px; top: 100px; z-index: 1; */
+		position: absolute; inset: 0; margin: auto;
+
+	}
+	.head .gray .white {
+		width: 28px; height: 28px; background-color: white;
+		border-radius: 100%;
+		/* position: absolute; right: 5px; top:5px; */
+		position: absolute; right: 25px; top: 20px;
+	}
+
+/* 코 & 입 */
+ .head .nose { z-index: 10;
+	width: 10px; height: 10px; background-color: black;
+	position: absolute; left: 275px; bottom: 140px;
+ }
+ .head .mouse { z-index: 10;
+	width: 15px; height: 5px; background-color: black;
+	position: absolute; left: 275px; bottom: 70px;
+	
+ }
+
+ 
+ .head::before {
+	content: "";
+	width: 550px; height: 500px; background-color: white;
+	/* border: 1px solid black;  */
+	border-radius: 50%;
+	position: absolute; left: 0; top: 0; z-index: 2;
+ }
+
+
+/* 배경 */
+/* 하트one */
+.heartbg {
+	position: relative;
+	/* position: absolute; top: 50px; left: 50px; */
+	width: 100px; height: 100px; background-color: rgb(255, 0, 157); --heart-color: rgb(255, 0, 157);
+	transform: rotate(-45deg); 
+	z-index: 999;
+	display: inline-block; margin: 0 34px;	
+	margin-right: 50px;
+}
+.scroll-track > :nth-child(even).heartbg {
+	background-color: aquamarine; --heart-color: aquamarine;	
+	margin-top: 50px;
+}
+
+.heartbg::before, .heartbg::after {
+	content: ""; position: absolute;
+	width: 100px; height: 100px; background-color: var(--heart-color);
+	border-radius: 100%;
+}
+.heartbg::before{top: -50px; left: 0;}
+.heartbg::after{left: 50px; top: 0;}
+
+.scroll-track  {
+	animation: scroll 10s linear infinite ;
+	transform: translateX(-100%);
+	white-space: nowrap; /*한 줄 유지*/
+	
+}
+.scroll-container {
+	width: 100%;
+}
+
+@keyframes scroll {
+	0% {transform:translateX(-50%)}
+	100% { transform: translateX(0%) }
+}
+
+
+
+
